@@ -7,6 +7,7 @@ import CategorySlider from "./components/CategorySlider";
 import OfferList from "./components/Offers/OfferList";
 import PageNum from "./components/Offers/PageNum";
 import SearchForm from "./components/SearchForm";
+import Footer from "./components/Footer";
 
 function MainLayout() {
   return (
@@ -22,6 +23,7 @@ function MainLayout() {
         </div>
       </div>
       <SearchForm />
+      <Footer />  
     </div>
   );
 }
