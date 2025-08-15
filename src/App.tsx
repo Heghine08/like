@@ -6,6 +6,7 @@ import TopButtons from "./components/TopButtons";
 import CategorySlider from "./components/CategorySlider";
 import OfferList from "./components/Offers/OfferList";
 import PageNum from "./components/Offers/PageNum";
+import SearchForm from "./components/SearchForm";
 
 function MainLayout() {
   return (
@@ -20,6 +21,7 @@ function MainLayout() {
           <PageNum />
         </div>
       </div>
+      <SearchForm />
     </div>
   );
 }
