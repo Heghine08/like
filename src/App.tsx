@@ -1,10 +1,33 @@
-function App() {
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
+import Header from './components/Header/Header';
+
+function MainLayout() {
   return (
     <div>
-      <h1>Firebase Data</h1>
+      <Header />
+
     </div>
   );
 }
 
-export default App;
+export default function App() {
+
+  return (
+    <Router>
+      <Routes>
+        <Route
+          path="/"
+          element={
+              <MainLayout />
+          }
+        />
+
+        <Route
+          path="/login"
+ 
+        />
+      </Routes>
+    </Router>
+  );
+}
