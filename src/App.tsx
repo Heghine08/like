@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header/Header';
 import Sidebar from './components/Sidebar/Sidebar'
+import TopButtons from './components/TopButtons';
 
 function MainLayout() {
   return (
@@ -9,6 +10,9 @@ function MainLayout() {
       <Header />
       <div className="flex items-start gap-[20px] px-[20px] pt-[40px] pb-[20px]">
         <Sidebar />
+            <div className="flex flex-col gap-[20px] flex-1">
+          <TopButtons />
+          </div>
         </div>
     </div>
   );
