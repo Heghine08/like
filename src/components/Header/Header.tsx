@@ -16,6 +16,7 @@ const Header: React.FC = () => {
           <Link to="/login">
             <i className="fa-regular fa-user text-lg text-gray-600 hover:text-orange-500 transition cursor-pointer"></i>
           </Link>
+
           <SearchBox />
         </div>
       </div>
