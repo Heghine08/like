@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import Header from "./components/Header/Header";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -8,6 +8,8 @@ import OfferList from "./components/Offers/OfferList";
 import PageNum from "./components/Offers/PageNum";
 import SearchForm from "./components/SearchForm";
 import Footer from "./components/Footer";
+import Login from "./pages/Login";
+import AuthRoute from "./components/AuthRoute";
 
 function MainLayout() {
   return (
@@ -29,10 +31,26 @@ function MainLayout() {
 }
 
 export default function App() {
+  const isAuthenticated = localStorage.getItem("isLoggedIn") === "true";
+
   return (
-   <Router>
+    <Router>
       <Routes>
-        <Route path="/" element={<MainLayout />} />
+        <Route
+          path="/"
+          element={
+            <AuthRoute>
+              <MainLayout />
+            </AuthRoute>
+          }
+        />
+
+        <Route
+          path="/login"
+          element={
+            isAuthenticated ? <Navigate to="/" replace /> : <Login />
+          }
+        />
       </Routes>
     </Router>
   );
