@@ -4,6 +4,7 @@ import Header from './components/Header/Header';
 import Sidebar from './components/Sidebar/Sidebar'
 import TopButtons from './components/TopButtons';
 import CategorySlider from './components/CategorySlider';
+import OfferList from './components/Offers/OfferList';
 
 function MainLayout() {
   return (
@@ -14,6 +15,7 @@ function MainLayout() {
             <div className="flex flex-col gap-[20px] flex-1">
           <TopButtons />
           <CategorySlider />
+          <OfferList />
           </div>
         </div>
     </div>
