@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header/Header';
 import Sidebar from './components/Sidebar/Sidebar'
 import TopButtons from './components/TopButtons';
+import CategorySlider from './components/CategorySlider';
 
 function MainLayout() {
   return (
@@ -12,6 +13,7 @@ function MainLayout() {
         <Sidebar />
             <div className="flex flex-col gap-[20px] flex-1">
           <TopButtons />
+          <CategorySlider />
           </div>
         </div>
     </div>
