@@ -10,6 +10,7 @@ const OfferList: React.FC = () => {
         {offers.map((offer) => (
           <OfferCard
             key={offer.id}
+            id={offer.id}
             image={offer.image}
             title={offer.title}
             price={offer.price}

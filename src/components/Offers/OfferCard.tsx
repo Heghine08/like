@@ -1,20 +1,37 @@
 import React from "react";
+import { useFavoritesStore } from "./favoritesStore";
 
 interface OfferCardProps {
+  id: string;   
   image: string;
   title: string;
   price: string | number;
   people: number;
 }
 
-const OfferCard: React.FC<OfferCardProps> = ({ image, title, price, people }) => {
+const OfferCard: React.FC<OfferCardProps> = ({ id, image, title, price, people }) => {
+  const { favorites, addFavorite, removeFavorite } = useFavoritesStore();
+  const isFavorite = favorites.some((fav) => fav.id === id);
+
   return (
-    <div className="rounded-xl overflow-hidden shadow-md w-[250px]">
-      <img
-        src={image}
-        alt={title}
-        className="w-full h-[250px] object-cover"
-      />
+    <div className="rounded-xl overflow-hidden shadow-md w-[250px] relative">
+      {/* Սրտիկ */}
+      <button
+        onClick={() =>
+          isFavorite
+            ? removeFavorite(id)
+            : addFavorite({ id, image, title, price, people })
+        }
+        className="absolute top-2 right-2 text-2xl"
+      >
+        <i
+          className={`fa-heart ${
+            isFavorite ? "fa-solid text-red-500" : "fa-regular text-gray-400"
+          }`}
+        ></i>
+      </button>
+
+      <img src={image} alt={title} className="w-full h-[250px] object-cover" />
 
       <div className="p-3 bg-white">
         <h4 className="flex items-center gap-1 text-base font-medium text-gray-800">
