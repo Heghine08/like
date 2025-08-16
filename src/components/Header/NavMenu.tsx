@@ -22,28 +22,27 @@ const NavMenu: React.FC = () => {
   }, []);
 
   return (
-    <nav className="flex gap-12">
-      {navLinks.map((link, index) => (
-        <a
-          href={link.url}
-          key={link.id ?? index}
-          className="
-            text-gray-800 
-            font-medium 
-            text-[17px] 
-            
-            border-b-2 
-            border-transparent 
-            transition-colors 
-            duration-300 
-            hover:border-yellow-600
-          "
-        >
-          {link.name}
-        </a>
-      ))}
-    </nav>
-  );
+   <nav className="flex gap-6 md:gap-12">
+  {navLinks.map((link) => (
+    <a
+      href={link.url}
+      key={link.id}
+      className="
+        relative
+        text-gray-800
+        font-medium
+        text-sm md:text-[17px]
+        pb-1
+        transition-colors
+        duration-300
+        hover:text-yellow-600
+      "
+    >
+      {link.name}
+    </a>
+  ))}
+</nav>
+  )
 };
 
 export default NavMenu;
